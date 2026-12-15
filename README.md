@@ -1,41 +1,54 @@
-# Personal Developer Portfolio
+# Personal Portfolio Website
 
-A responsive personal portfolio website built using HTML5 and CSS3 as part of my Week 1 web development internship task at SkillMe.
+A responsive and interactive personal portfolio website developed as part of my SkillMe Web Development Internship.
 
 ## Features
 
-- Responsive navigation bar
-- Personal introduction and profile photograph
-- About Me section
-- Technical skills showcase
-- Featured projects section
-- Contact section
-- CSS animations and hover effects
-- Mobile-friendly responsive design
+- Responsive design for desktop, tablet, and mobile devices
+- Interactive hamburger navigation menu
+- Dynamic project cards generated using JavaScript
+- Category-based project filtering
+- Active filter highlighting
+- Smooth navigation between sections
+- About, Skills, Projects, and Contact sections
 
 ## Technologies Used
 
 - HTML5
 - CSS3
-- Flexbox
-- CSS Variables
-- Google Fonts
+- JavaScript
 
 ## Project Structure
 
-portfolio/
+skillme-portfolio/
 │
 ├── index.html
 ├── style.css
-├── README.md
+├── script.js
 └── images/
     └── profile.jpg
 
-## How to Run
+## Live Demo
 
-1. Clone this repository.
-2. Open the project folder.
-3. Open index.html in your browser or use VS Code Live Server.
+https://annareddymanasa.github.io/personal-portfolio/
+
+## GitHub Repository
+
+https://github.com/annareddymanasa/personal-portfolio
+
+## Development Progress
+
+### Week 1
+- Created the initial personal portfolio website.
+- Developed the main sections and basic layout.
+- Added portfolio information and styling.
+
+### Week 2
+- Improved responsiveness using CSS media queries.
+- Implemented interactive mobile navigation.
+- Generated project cards dynamically using JavaScript.
+- Added category-based project filtering.
+- Tested mobile responsiveness and JavaScript functionality.
 
 ## Author
 
