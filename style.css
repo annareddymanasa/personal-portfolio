@@ -998,3 +998,227 @@ a:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+
+.theme-toggle {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ded7ff;
+    border-radius: 50%;
+    background: #f0edff;
+    color: var(--primary);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: rotate(20deg);
+    background: var(--primary);
+    color: white;
+}
+
+.github-repos {
+    max-width: 100%;
+    background: var(--background);
+}
+
+.github-repos .section-heading {
+    max-width: 1090px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.repo-container {
+    max-width: 1090px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.repo-card {
+    background: white;
+    border: 1px solid rgba(114, 87, 245, 0.12);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+    min-width: 0;
+}
+
+.repo-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(65, 50, 140, 0.15);
+}
+
+.repo-card h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.repo-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.repo-language {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.repo-link {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.repo-link:hover {
+    color: var(--secondary);
+}
+
+.loading-message,
+.error-message,
+.empty-repos {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    background: white;
+    border-radius: 15px;
+}
+
+.error-message {
+    color: #dc3545;
+}
+
+body.dark {
+    --background: #151525;
+    --white: #202036;
+    --text: #eeeeF8;
+    --muted: #b5b5ca;
+    --navy: #f2f0ff;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+body.dark .header {
+    background: rgba(29, 29, 48, 0.96);
+}
+
+body.dark .nav-links {
+    background: #202036;
+}
+
+body.dark .nav-links a {
+    color: #eeeeF8;
+}
+
+body.dark .logo {
+    color: #f2f0ff;
+}
+
+body.dark .menu-toggle {
+    background: #302b50;
+}
+
+body.dark .menu-toggle span {
+    background: #c2b7ff;
+}
+
+body.dark .hero h1 {
+    color: #f2f0ff;
+}
+
+body.dark .floating-card,
+body.dark .highlight-card,
+body.dark .filter-btn,
+body.dark .project-card,
+body.dark .repo-card,
+body.dark .loading-message,
+body.dark .error-message,
+body.dark .empty-repos {
+    background: #222238;
+}
+
+body.dark .floating-card strong,
+body.dark .highlight-card h3,
+body.dark .project-card h3,
+body.dark .repo-card h3 {
+    color: #f2f0ff;
+}
+
+body.dark .skills-section,
+body.dark .contact {
+    background: #1b1b30;
+}
+
+body.dark .projects {
+    background: linear-gradient(135deg, #22203d, #192b38);
+}
+
+body.dark .contact-box {
+    background: linear-gradient(135deg, #292343, #19303c);
+    border-color: #393456;
+}
+
+body.dark .contact-box h2 {
+    color: #f2f0ff;
+}
+
+body.dark .skill {
+    filter: brightness(0.8);
+}
+
+body.dark .filter-btn {
+    border-color: #464064;
+}
+
+body.dark .filter-btn.active,
+body.dark .filter-btn:hover {
+    background: var(--gradient);
+    color: white;
+}
+
+body.dark .hero-image img {
+    border-color: #292943;
+}
+
+body.dark .theme-toggle {
+    background: #302b50;
+    border-color: #51467e;
+}
+
+@media (max-width: 900px) {
+    .repo-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .repo-container {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-toggle {
+        margin: 10px 0;
+    }
+}

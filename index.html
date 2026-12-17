@@ -33,7 +33,13 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#github-repos">GitHub Repos</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                        🌙
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
@@ -172,6 +178,24 @@
             </div>
 
             <div class="project-container" id="project-container" aria-live="polite">
+            </div>
+
+        </section>
+
+        <section class="github-repos section-container" id="github-repos">
+
+            <div class="section-heading">
+                <p>EXPLORE MY CODE</p>
+                <h2>My GitHub Repositories</h2>
+                <span class="heading-line"></span>
+
+                <p class="section-description">
+                    Discover my latest projects and explore the code behind them.
+                </p>
+            </div>
+
+            <div class="repo-container" id="repo-container" aria-live="polite">
+                <p class="loading-message">Loading GitHub repositories...</p>
             </div>
 
         </section>

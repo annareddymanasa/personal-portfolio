@@ -139,3 +139,107 @@ filterButtons.forEach((button) => {
 });
 
 renderProjects(projects);
+
+const themeToggle = document.querySelector("#theme-toggle");
+
+function applyTheme(theme) {
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark", isDark);
+
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+themeToggle.addEventListener("click", () => {
+    const isDark = document.body.classList.contains("dark");
+    const newTheme = isDark ? "light" : "dark";
+
+    localStorage.setItem("portfolio-theme", newTheme);
+    applyTheme(newTheme);
+});
+
+const repoContainer = document.querySelector("#repo-container");
+
+async function loadRepos() {
+    repoContainer.innerHTML = `
+        <p class="loading-message">Loading GitHub repositories...</p>
+    `;
+
+    try {
+        const response = await fetch(
+            "https://api.github.com/users/annareddymanasa/repos?sort=updated&per_page=100"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch GitHub repositories.");
+        }
+
+        const repos = await response.json();
+
+        if (!Array.isArray(repos) || repos.length === 0) {
+            repoContainer.innerHTML = `
+                <p class="empty-repos">No public repositories found.</p>
+            `;
+            return;
+        }
+
+        repoContainer.innerHTML = "";
+
+        repos.forEach((repo) => {
+            const repoCard = document.createElement("article");
+            repoCard.className = "repo-card";
+
+            const title = document.createElement("h3");
+            title.textContent = repo.name;
+
+            const description = document.createElement("p");
+            description.textContent =
+                repo.description || "No description available for this repository.";
+
+            const meta = document.createElement("div");
+            meta.className = "repo-meta";
+
+            const language = document.createElement("span");
+            language.className = "repo-language";
+            language.textContent = repo.language || "Not specified";
+
+            const stars = document.createElement("span");
+            stars.textContent = `⭐ ${repo.stargazers_count}`;
+
+            const link = document.createElement("a");
+            link.className = "repo-link";
+            link.href = repo.html_url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "View Repository ↗";
+
+            meta.append(language, stars);
+            repoCard.append(title, description, meta, link);
+
+            repoContainer.appendChild(repoCard);
+        });
+
+    } catch (error) {
+        console.error("GitHub API Error:", error);
+
+        repoContainer.innerHTML = `
+            <p class="error-message">
+                Unable to load GitHub repositories.
+                Please check your internet connection and try again.
+            </p>
+        `;
+    }
+}
+
+loadRepos();
