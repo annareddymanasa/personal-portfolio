@@ -4,34 +4,36 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const navigationItems = document.querySelectorAll(".nav-links a");
 
-menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
 
-    menuToggle.classList.toggle("active", isOpen);
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-});
-
-navigationItems.forEach((link) => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.classList.toggle("active", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
     });
-});
 
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        navLinks.classList.remove("open");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-    }
-});
+    navigationItems.forEach((link) => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+        });
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            navLinks.classList.remove("open");
+            menuToggle.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+        }
+    });
+}
 
 const projects = [
     {
@@ -70,6 +72,8 @@ const projectContainer = document.querySelector("#project-container");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 function renderProjects(projectList) {
+    if (!projectContainer) return;
+
     projectContainer.innerHTML = "";
 
     if (projectList.length === 0) {
@@ -123,7 +127,7 @@ filterButtons.forEach((button) => {
             const isActive = filterButton === button;
 
             filterButton.classList.toggle("active", isActive);
-            filterButton.setAttribute("aria-pressed", isActive);
+            filterButton.setAttribute("aria-pressed", String(isActive));
         });
 
         if (selectedFilter === "all") {
@@ -143,6 +147,8 @@ renderProjects(projects);
 const themeToggle = document.querySelector("#theme-toggle");
 
 function applyTheme(theme) {
+    if (!themeToggle) return;
+
     const isDark = theme === "dark";
 
     document.body.classList.toggle("dark", isDark);
@@ -161,17 +167,21 @@ const savedTheme = localStorage.getItem("portfolio-theme");
 
 applyTheme(savedTheme === "dark" ? "dark" : "light");
 
-themeToggle.addEventListener("click", () => {
-    const isDark = document.body.classList.contains("dark");
-    const newTheme = isDark ? "light" : "dark";
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        const isDark = document.body.classList.contains("dark");
+        const newTheme = isDark ? "light" : "dark";
 
-    localStorage.setItem("portfolio-theme", newTheme);
-    applyTheme(newTheme);
-});
+        localStorage.setItem("portfolio-theme", newTheme);
+        applyTheme(newTheme);
+    });
+}
 
 const repoContainer = document.querySelector("#repo-container");
 
 async function loadRepos() {
+    if (!repoContainer) return;
+
     repoContainer.innerHTML = `
         <p class="loading-message">Loading GitHub repositories...</p>
     `;
@@ -243,3 +253,123 @@ async function loadRepos() {
 }
 
 loadRepos();
+
+const contactForm = document.querySelector("#contact-form");
+
+if (contactForm) {
+    const nameInput = document.querySelector("#contact-name");
+    const emailInput = document.querySelector("#contact-email");
+    const messageInput = document.querySelector("#contact-message");
+    const formStatus = document.querySelector("#form-status");
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function showError(input, errorId, message) {
+        const errorElement = document.querySelector(`#${errorId}`);
+
+        errorElement.textContent = message;
+        input.classList.toggle("invalid", Boolean(message));
+        input.setAttribute("aria-invalid", String(Boolean(message)));
+    }
+
+    function clearError(input, errorId) {
+        showError(input, errorId, "");
+    }
+
+    function validateName() {
+        const name = nameInput.value.trim();
+
+        if (!name) {
+            showError(nameInput, "name-error", "Please enter your name.");
+            return false;
+        }
+
+        if (name.length < 2) {
+            showError(nameInput, "name-error", "Name must contain at least 2 characters.");
+            return false;
+        }
+
+        clearError(nameInput, "name-error");
+        return true;
+    }
+
+    function validateEmail() {
+        const email = emailInput.value.trim();
+
+        if (!email) {
+            showError(emailInput, "email-error", "Please enter your email address.");
+            return false;
+        }
+
+        if (!emailPattern.test(email)) {
+            showError(emailInput, "email-error", "Please enter a valid email address.");
+            return false;
+        }
+
+        clearError(emailInput, "email-error");
+        return true;
+    }
+
+    function validateMessage() {
+        const message = messageInput.value.trim();
+
+        if (!message) {
+            showError(messageInput, "message-error", "Please enter your message.");
+            return false;
+        }
+
+        if (message.length < 20) {
+            showError(
+                messageInput,
+                "message-error",
+                "Your message must contain at least 20 characters."
+            );
+            return false;
+        }
+
+        clearError(messageInput, "message-error");
+        return true;
+    }
+
+    nameInput.addEventListener("input", validateName);
+    emailInput.addEventListener("input", validateEmail);
+    messageInput.addEventListener("input", validateMessage);
+
+    contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        formStatus.textContent = "";
+        formStatus.className = "form-status";
+
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isMessageValid = validateMessage();
+
+        if (!isNameValid || !isEmailValid || !isMessageValid) {
+            formStatus.textContent = "Please correct the highlighted fields.";
+            formStatus.classList.add("error");
+
+            if (!isNameValid) {
+                nameInput.focus();
+            } else if (!isEmailValid) {
+                emailInput.focus();
+            } else {
+                messageInput.focus();
+            }
+
+            return;
+        }
+
+        formStatus.textContent =
+            "Thank you! Your form has been submitted successfully.";
+
+        formStatus.classList.add("success");
+
+        contactForm.reset();
+
+        [nameInput, emailInput, messageInput].forEach((input) => {
+            input.classList.remove("invalid");
+            input.setAttribute("aria-invalid", "false");
+        });
+    });
+}
